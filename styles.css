@@ -1,0 +1,268 @@
+:root {
+  --grid-size: 14;
+  --bg: #050816;
+  --accent: #22c55e;
+  --text-main: #f5f5f5;
+  --text-muted: #9ca3af;
+  --cell-bg: rgba(15, 23, 42, 0.9);
+  --cell-border: rgba(148, 163, 184, 0.5);
+  --cell-preview: rgba(59, 130, 246, 0.7);
+  --cell-found: rgba(22, 163, 74, 0.95);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    sans-serif;
+  background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+  color: var(--text-main);
+}
+
+/* CONTENEDOR GENERAL */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.app header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.app header h1 {
+  font-size: clamp(1.4rem, 2vw + 0.6rem, 2rem);
+  margin: 0;
+}
+
+.app header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* LAYOUT JUEGO */
+
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.board-container {
+  display: flex;
+  justify-content: center;
+}
+
+.board {
+  width: min(90vmin, 520px);
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at top, #020617, #000);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), 1fr);
+  gap: 4px;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+/* CELDAS */
+
+.cell {
+  border-radius: 0.6rem;
+  border: 1px solid var(--cell-border);
+  background: var(--cell-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+  text-transform: uppercase;
+  user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.08s ease, background 0.08s ease,
+    box-shadow 0.08s ease, border-color 0.08s ease;
+}
+
+.cell.preview {
+  background: var(--cell-preview);
+  border-color: rgba(191, 219, 254, 0.9);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+  transform: scale(1.02);
+}
+
+.cell.found {
+  background: var(--cell-found);
+  border-color: rgba(187, 247, 208, 0.9);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.8);
+  color: #022c22;
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+
+.cell:active {
+  transform: scale(0.97);
+}
+
+/* SIDEBAR / LISTA DE PALABRAS */
+
+.sidebar {
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.8);
+}
+
+.sidebar h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.word-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.word-item {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(148, 163, 184, 0.6);
+  color: var(--text-muted);
+}
+
+.word-item.found {
+  color: #bbf7d0;
+  border-style: solid;
+  border-color: rgba(34, 197, 94, 0.9);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* CONTROLES */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+#status {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+button.primary {
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #22c55e, #0ea5e9);
+  color: #020617;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+button.primary:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.4);
+  filter: brightness(0.95);
+}
+
+/* MODO HORIZONTAL (TABLET EN LANDSCAPE) */
+
+@media (min-width: 720px) {
+  .game {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .board-container {
+    flex: 2;
+  }
+
+  .sidebar {
+    flex: 1;
+  }
+}
+
+/* PERSONAJE FLOTANTE (ESQUINA INFERIOR DERECHA) */
+
+.character {
+  position: fixed;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  width: clamp(80px, 16vw, 130px);
+  pointer-events: none;
+  z-index: 30;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.9));
+}
+
+.character img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Animación flotante base */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Animación de celebración */
+.character.celebrate {
+  animation: celebrate 0.9s ease-in-out;
+}
+
+@keyframes celebrate {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-18px) scale(1.05) rotate(-5deg);
+  }
+  40% {
+    transform: translateY(0) scale(1.02) rotate(5deg);
+  }
+  60% {
+    transform: translateY(-16px) scale(1.07) rotate(-4deg);
+  }
+  80% {
+    transform: translateY(0) scale(1.02) rotate(4deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}

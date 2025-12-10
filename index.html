@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sopa de Letras</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#020617" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Sopa de Letras</h1>
+      <p>Arrastra el dedo sobre las letras para encontrar las palabras.</p>
+    </header>
+
+    <main class="game">
+      <section class="board-container">
+        <div id="grid" class="board" aria-label="Sopa de letras"></div>
+      </section>
+
+      <section class="sidebar">
+        <h2>Lista de palabras</h2>
+        <ul id="word-list" class="word-list"></ul>
+
+        <div class="controls">
+          <div id="status"></div>
+          <button id="new-game" class="primary">Nueva sopa</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Personaje flotante -->
+  <div class="character" id="character">
+    <img src="https://i.imgur.com/HCKfDiK.png" alt="Personaje celebrando" />
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(err => {
+          console.error('SW registration failed', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
